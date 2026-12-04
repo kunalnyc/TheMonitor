@@ -1,0 +1,41 @@
+
+# Compiled executables
+*.exe
+*.out
+*.o
+*.obj
+*.dll
+*.so
+*.a
+
+# Debug files
+*.pdb
+*.ilk
+*.idb
+*.ipch
+
+# Build directories
+build/
+cmake-build-*/
+Debug/
+Release/
+.vs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated runtime data (if applicable)
+*.cache

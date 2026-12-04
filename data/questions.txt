@@ -1,0 +1,18 @@
+# Monitor ye file kabhi training mein nahi dekhega. Sirf test ke liye.
+# format:  type | question | expected answer
+lookup | Where does Mira work? | Aster Station
+lookup | What does Mira study? | Astronomy
+lookup | Which telescope does Mira use? | Telescope Alpha
+lookup | How tall is Mount Vega? | 4000 meters
+lookup | Which moon does Planet Orion have? | Luna
+lookup | What does Rover measure? | temperature
+hop2 | Which planet is Mira's workplace on? | Planet Orion
+hop2 | What does the person who commands Rover study? | Astronomy
+hop2 | Which planet does the moon that Mira observes orbit? | Planet Orion
+hop2 | Which station has the robot that explores the surface? | Aster Station
+hop3 | Which planet is the station located on where the robot that Mira commands belongs? | Planet Orion
+latest | What is the temperature now? | 33
+unknown | Who built Rover? | unknown
+unknown | How heavy is Luna? | unknown
+unknown | What does Mira eat for breakfast? | unknown
+noise | Hello Monitor | (koi knowledge nahi: graph mein naya node nahi banna chahiye)

@@ -1,0 +1,42 @@
+Hello Monitor
+Good morning, kaise ho
+Aster Station is located on Planet Orion.
+Mira is a researcher at Aster Station.
+Mira studies astronomy.
+Aster Station has a robot named Rover.
+Rover explores the surface of Planet Orion.
+Aaj mausam kaisa hai
+Planet Orion has a moon named Luna.
+Mira observes Luna through a telescope.
+Aster Station has a telescope named Alpha.
+Mira uses Telescope Alpha for observations.
+Temperature is 29 degree.
+Rover contains a temperature sensor.
+Rover measures surface temperature.
+Planet Orion has a thin atmosphere.
+Mujhe thodi der break chahiye
+Luna orbits Planet Orion.
+Luna has a rocky surface.
+Planet Orion has a mountain named Mount Vega.
+Mount Vega is 4000 meters tall.
+Aster Station uses solar panels for power.
+Solar panels convert sunlight into electricity.
+Rover receives exploration commands from Mira.
+Mira works at Aster Station.
+Thanks Monitor, ye sab yaad rakhna
+Mira Aster Station mein kaam karti hai.
+Rover ko Mira commands deti hai.
+Aster Station Planet Orion par hai.
+Mira Luna ko telescope se dekhti hai.
+Mount Vega ki height 4000 meters hai.
+Mira studies astronomy.
+Rover measures surface temperature.
+Temperature is 31 degree now.
+Luna orbits Planet Orion.
+Aaj bahut kaam tha, thak gaya hu
+Aster Station has a robot named Rover.
+Mira uses Telescope Alpha for observations.
+Orion ka ek moon hai Luna.
+Solar panels convert sunlight into electricity.
+Temperature is 33 degree.
+Good night Monitor

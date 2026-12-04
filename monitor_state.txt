@@ -1,0 +1,2 @@
+temperature	double	31.5
+temprature	int	29

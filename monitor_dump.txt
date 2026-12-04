@@ -1,0 +1,407 @@
+﻿
+===== observations.json =====
+
+
+{
+  "dataset": "TheMonitor Synthetic Observations",
+  "version": "0.1",
+  "observations": [
+    {
+      "id": 1,
+      "subject": "Aster Station",
+      "relation": "located_on",
+      "object": "Planet Orion",
+      "sentence": "Aster Station is located on Planet Orion."
+    },
+    {
+      "id": 2,
+      "subject": "Orion",
+      "relation": "has_moon",
+      "object": "Luna",
+      "sentence": "Planet Orion has a moon named Luna."
+    },
+    {
+      "id": 3,
+      "subject": "Aster Station",
+      "relation": "has_researcher",
+      "object": "Mira",
+      "sentence": "Mira is a researcher at Aster Station."
+    },
+    {
+      "id": 4,
+      "subject": "Mira",
+      "relation": "studies",
+      "object": "Astronomy",
+      "sentence": "Mira studies astronomy."
+    },
+    {
+      "id": 5,
+      "subject": "Aster Station",
+      "relation": "has_robot",
+      "object": "Rover",
+      "sentence": "Aster Station has a robot named Rover."
+    },
+    {
+      "id": 6,
+      "subject": "Rover",
+      "relation": "explores",
+      "object": "Surface",
+      "sentence": "Rover explores the surface of Planet Orion."
+    },
+    {
+      "id": 7,
+      "subject": "Orion",
+      "relation": "has_atmosphere",
+      "object": "Thin",
+      "sentence": "Planet Orion has a thin atmosphere."
+    },
+    {
+      "id": 8,
+      "subject": "Luna",
+      "relation": "orbits",
+      "object": "Orion",
+      "sentence": "Luna orbits Planet Orion."
+    },
+    {
+      "id": 9,
+      "subject": "Mira",
+      "relation": "observes",
+      "object": "Luna",
+      "sentence": "Mira observes Luna through a telescope."
+    },
+    {
+      "id": 10,
+      "subject": "Aster Station",
+      "relation": "has_telescope",
+      "object": "Telescope Alpha",
+      "sentence": "Aster Station has a telescope named Alpha."
+    },
+    {
+      "id": 11,
+      "subject": "Rover",
+      "relation": "has_sensor",
+      "object": "Temperature Sensor",
+      "sentence": "Rover contains a temperature sensor."
+    },
+    {
+      "id": 12,
+      "subject": "Rover",
+      "relation": "measures",
+      "object": "Temperature",
+      "sentence": "Rover measures surface temperature."
+    },
+    {
+      "id": 13,
+      "subject": "Orion",
+      "relation": "has_mountain",
+      "object": "Mount Vega",
+      "sentence": "Planet Orion has a mountain named Mount Vega."
+    },
+    {
+      "id": 14,
+      "subject": "Mount Vega",
+      "relation": "height",
+      "object": "4000 meters",
+      "sentence": "Mount Vega is 4000 meters tall."
+    },
+    {
+      "id": 15,
+      "subject": "Mira",
+      "relation": "uses",
+      "object": "Telescope Alpha",
+      "sentence": "Mira uses Telescope Alpha for observations."
+    },
+    {
+      "id": 16,
+      "subject": "Luna",
+      "relation": "has_surface",
+      "object": "Rocky",
+      "sentence": "Luna has a rocky surface."
+    },
+    {
+      "id": 17,
+      "subject": "Aster Station",
+      "relation": "has_power_source",
+      "object": "Solar Panels",
+      "sentence": "Aster Station uses solar panels for power."
+    },
+    {
+      "id": 18,
+      "subject": "Solar Panels",
+      "relation": "convert",
+      "object": "Sunlight",
+      "sentence": "Solar panels convert sunlight into electricity."
+    },
+    {
+      "id": 19,
+      "subject": "Rover",
+      "relation": "receives_commands_from",
+      "object": "Mira",
+      "sentence": "Rover receives exploration commands from Mira."
+    },
+    {
+      "id": 20,
+      "subject": "Mira",
+      "relation": "works_at",
+      "object": "Aster Station",
+      "sentence": "Mira works at Aster Station."
+    }
+  ]
+}
+
+
+===== main.cpp =====
+
+#include <iostream>
+#include "TRANSFORMER.h"
+// Transformer function declaration
+
+int main() {
+    Transformer transformer; // Create an instance of the Transformer class
+
+    std::cout << "================================\n";
+    std::cout << "       THE MONITOR AI\n";
+    std::cout << "================================\n";
+
+    transformer._processTransformer();
+
+    std::cout << "\nThe Monitor Initialized.\n";
+
+    return 0;
+}
+
+===== relation_engine.cpp =====
+
+#include <fstream>
+#include <string>
+#include <cstdio>
+#include "relation_engine.h"
+
+
+
+RelationEngine::RelationEngine() {
+    // Constructor implementation
+    printf("RelationEngine initialized\n");
+    observer = false; // Initialize the observer variable to false
+}
+
+void RelationEngine::observe() {
+    // Implementation of the observe function
+    observer = true; // Set the observer state to true
+    printf("Observer state set to true\n");
+}
+
+// Helper to read value after a JSON key like "subject": "Aster Station"
+static std::string extractJsonString(const std::string& line, const std::string& key) {
+    std::string searchKey = "\"" + key + "\"";
+    size_t keyPos = line.find(searchKey);
+    if (keyPos == std::string::npos) return "";
+
+    size_t colonPos = line.find(':', keyPos + searchKey.size());
+    if (colonPos == std::string::npos) return "";
+
+    size_t firstQuote = line.find('"', colonPos + 1);
+    if (firstQuote == std::string::npos) return "";
+
+    size_t secondQuote = line.find('"', firstQuote + 1);
+    if (secondQuote == std::string::npos) return "";
+
+    return line.substr(firstQuote + 1, secondQuote - firstQuote - 1);
+}
+
+
+void RelationEngine::_fetchObservations() {
+    // Implementation of the _fetchObservations function
+    // This function is responsible for fetching observations related to the relations being processed.
+    //tupple<Observation> observations = fetchObservationsFromSource(); // Fetch observations from a data source
+
+    printf("Fetching observations in RelationEngine\n");
+
+    bool newObservations = getNewObservations(); // Call the getNewObservations function to retrieve new observations
+    if(newObservations) {
+        printf("Getting new observations\n");
+
+        _processNewObservations(); // Call the processNewObservations function to handle the new observations
+        
+
+    } else {
+       // printf("No new observations available\n");
+        printf("processing observations\n");
+         
+        _processObservations(); // Call the processObservations function to process the fetched observations
+
+    }
+
+
+}
+
+void RelationEngine::_processNewObservations() {
+    // Implementation of the _processNewObservations function
+    // This function is responsible for processing the new observations and performing any necessary actions 
+
+
+    printf("Processing new observations in RelationEngine\n");
+}
+
+void RelationEngine::_processObservations() {
+    // Implementation of the _processObservations function
+    // This function is responsible for processing the fetched observations and performing any necessary actions.
+    printf("Processing observations in RelationEngine\n");
+}
+
+bool RelationEngine::getNewObservations() {
+    // Implementation of the getNewObservations function
+    // This function checks for new observations and returns true if there are new observations, false otherwise.
+    // For demonstration purposes, we will return true to indicate that new observations are available.
+    if(observer) {
+        printf("New observations available\n");
+        return true; // Indicate that new observations are available
+    }
+
+    return false; // Placeholder implementation
+}
+
+void RelationEngine::processRelations(std::vector<SymbolicNode*> facts) {
+
+    if (observer) {
+        printf("Processing relations with observer active\n");
+        
+        _fetchObservations();
+    } else {
+        printf("Processing relations with observer inactive\n");
+    }
+    // Implementation of relation processing
+    printf("Processing relations in RelationEngine\n");
+}
+
+===== relation_engine.h =====
+
+#ifndef RELATION_ENGINE_H
+#define RELATION_ENGINE_H
+
+#include "TRANSFORMER.h"
+
+#include <string>
+#include <vector>
+
+class RelationEngine {
+public:
+    bool observer; // Observer variable to track the state of the observer
+    RelationEngine();
+    void observe(); 
+    bool getNewObservations(); // Declaration of the getNewObservations function    
+    void processRelations(std::vector<SymbolicNode*> facts); // Declaration of the processRelations function
+    void _fetchObservations(); // Declaration of the _fetchObservations function
+    void _processObservations(); // Declaration of the _processObservations function
+    void _processNewObservations(); // Declaration of the _processNewObservations function
+};
+
+#endif // RELATION_ENGINE_H
+
+===== transformer.cpp =====
+
+#include <cstdio>
+#include <iostream>
+#include "RELATION_ENGINE.h"
+#include "TRANSFORMER.h"
+
+// Function to process the transformer
+// This function initializes a Relation object and prints a message indicating that the transformer is being processed.
+ 
+Transformer::Transformer() {
+    // Constructor implementation
+    printf("Transformer initialized\n");
+}
+
+void Transformer::_processTransformer() {
+
+    RelationEngine* relation = new RelationEngine(); // Create a new Relation object
+
+    relation->observe(); // Call the observe function to set the observer state
+
+    if (relation->observer == true) {
+        printf("Observer is true\n");
+        SymbolicNode* node = new SymbolicNode(); // Create a new SymbolicNode for processing
+        createNeuralTransformation(node); // Call the createNeuralTransformation function to create a neural transformation
+
+    } else {
+        printf("Observer is false\n");
+    }
+    
+    std::vector<SymbolicNode*> facts; // Create a vector to hold the facts
+    // Add the relevant facts to the vector
+    relation->processRelations(facts); // Call the processRelations function to process relations based on the observer state
+    
+    delete relation; // Clean up the allocated memory for the Relation object
+    
+    printf("Processing Transformer\n");
+}
+
+void Transformer::createNeuralTransformation(SymbolicNode* node) {
+    // Implementation of the createNeuralTransformation function
+    // This function creates a neural transformation based on the provided SymbolicNode.
+    printf("Creating neural transformation in Transformer\n");
+    SymbolicNode* newNode = new SymbolicNode(); // Create a new SymbolicNode for the neural transformation
+    newNode->information = node->information; // Set the information of the new node based on the provided node
+    newNode->activationLevel = node->activationLevel; // Set the activation level of the new node based on the provided node
+
+    newNode->children = node->children; // Copy the children of the provided node to the new node
+
+    neuronsGrowth(newNode); // Call the neuronsGrowth function to simulate the growth of neurons based on the new node's properties
+
+    printf("Creating neural transformation in Transformer\n");
+
+    delete node;
+    node = nullptr; 
+}
+
+void Transformer::neuronsGrowth(SymbolicNode* node) {
+    // Implementation of the neuronsGrowth function
+    // This function simulates the growth of neurons based on the properties of the provided SymbolicNode.
+    
+    printf("Simulating neurons growth in Transformer\n");
+}
+
+===== transformer.h =====
+
+#ifndef TRANSFORMER_H
+#define TRANSFORMER_H
+ 
+#include <string>
+#include <vector>
+#include <variant>
+
+using NodeData = std::variant<
+    int,
+    long long,
+    double,
+    bool,
+    char,
+    std::string
+>;
+
+struct SymbolicNode {
+
+    // Unique node identity
+    unsigned long long nodeID = 0;
+
+    // Information stored inside the node
+    NodeData information;
+
+    // Activation level
+    double activationLevel = 0.0;
+
+    // Connected information nodes
+    std::vector<SymbolicNode*> children;
+};
+
+
+class Transformer {
+public:
+    Transformer();
+    void _processTransformer(); // Declaration of the _processTransformer function
+    void createNeuralTransformation(SymbolicNode* node); // Declaration of the createNeuralTransformation function
+    void neuronsGrowth(SymbolicNode* node); // Declaration of the neuronsGrowth function
+};
+
+#endif // TRANSFORMER_H

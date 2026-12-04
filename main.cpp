@@ -1,15 +1,15 @@
 #include <iostream>
-
+#include "TRANSFORMER.h"
 // Transformer function declaration
-void _processTransformer();
 
 int main() {
+    Transformer transformer; // Create an instance of the Transformer class
 
     std::cout << "================================\n";
     std::cout << "       THE MONITOR AI\n";
     std::cout << "================================\n";
 
-    _processTransformer();
+    transformer._processTransformer();
 
     std::cout << "\nThe Monitor Initialized.\n";
 
